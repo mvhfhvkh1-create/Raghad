@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#54264d">
+<title>A Surprise for Raghad 🌷</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;overflow-x:hidden;
+  font-family:Tahoma,Arial,sans-serif;
+  background:linear-gradient(135deg,#180e29,#54264d,#a44d72);
+  color:white;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px
+}
+.container{
+  width:100%;max-width:480px;padding:35px 22px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.2);border-radius:28px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 15px 50px #0005;z-index:2
+}
+.flower{font-size:65px;animation:float 3s infinite ease-in-out}
+h1{font-size:32px;margin:15px 0;color:#ffd6e7}
+p{line-height:2;color:#ffeaf3;font-size:17px}
+button{
+  border:0;padding:14px 27px;border-radius:30px;
+  background:#ffb7d0;color:#54264d;font-size:17px;
+  font-weight:bold;margin-top:25px;cursor:pointer;transition:.3s
+}
+button:hover{transform:scale(1.06);background:white}
+.hidden{display:none}
+.message{animation:appear 1.5s ease}
+.heart{position:fixed;bottom:-30px;animation:rise linear forwards;pointer-events:none;z-index:1}
+@keyframes float{50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+footer{margin-top:25px;font-size:12px;color:#ffcadd}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="container" id="first">
+    <div class="flower">🌷</div>
+    <h1>Hey Raghad!</h1>
+    <p>فيه حاجة صغيرة معمولالك مخصوص...<br>بس لازم تفتحيها بنفسك ✨</p>
+    <button type="button" onclick="openGift()">افتحي المفاجأة 🎁</button>
+  </section>
+
+  <section class="container hidden" id="second" aria-live="polite">
+    <div class="flower">💌</div>
+    <h1>إلى رغد...</h1>
+    <div class="message">
+      <p>
+        يمكن الهدية دي بسيطة،<br>
+        لكنها معمولة علشان شخص يستاهل كل الحاجات الحلوة. 🌸
+        <br><br>
+        أتمنى أيامك تكون مليانة ضحك، ونجاح، وراحة بال،
+        وتفضلي دايمًا عندك أسباب كتير تفرحي.
+        <br><br>
+        وخلي بالك...<br>
+        وجودك في حياة الناس ممكن يكون أحلى من أي هدية. ❤️
+      </p>
+    </div>
+    <button type="button" onclick="finalSurprise()">لسه فيه حاجة أخيرة ✨</button>
+  </section>
+
+  <section class="container hidden" id="third" aria-live="polite">
+    <div class="flower">🌹</div>
+    <h1>رغد، يومك جميل!</h1>
+    <p>
+      دي رسالة صغيرة بتفكرك إنك تستاهلي كل خير وسعادة في الدنيا.
+      <br><br>Keep shining, Raghad! ✨
+    </p>
+    <div style="font-size:35px;margin-top:20px">🌷 💗 🌷</div>
+    <footer>Made with a little bit of magic ✨</footer>
+  </section>
+</main>
+<script>
+function showSection(hideId, showId){
+  document.getElementById(hideId).classList.add("hidden");
+  document.getElementById(showId).classList.remove("hidden");
+  hearts();
+}
+function openGift(){showSection("first","second")}
+function finalSurprise(){showSection("second","third")}
+function hearts(){
+  const symbols=["💗","💕","🌸","✨","💖","🌷"];
+  for(let i=0;i<35;i++){
+    setTimeout(()=>{
+      const item=document.createElement("div");
+      item.className="heart";
+      item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      item.style.left=Math.random()*100+"vw";
+      item.style.animationDuration=(3+Math.random()*4)+"s";
+      item.style.fontSize=(15+Math.random()*22)+"px";
+      document.body.appendChild(item);
+      setTimeout(()=>item.remove(),7000);
+    },i*100);
+  }
+}
+</script>
+</body>
+</html>
